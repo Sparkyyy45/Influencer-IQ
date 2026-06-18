@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', 'SF Pro', system-ui, sans-serif;
+  --font-display: 'Outfit', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  
+  --color-brand-primary: oklch(0.62 0.24 285); /* Electric violet */
+  --color-brand-secondary: oklch(0.68 0.22 320); /* Magenta pink */
+  --color-brand-accent: oklch(0.84 0.18 140); /* Neon mint green */
+  --color-bg-dark: oklch(0.11 0.01 250); /* Rich space black background */
+  --color-card-dark: oklch(0.15 0.015 250); /* Sleek card background */
+  --color-border-dark: oklch(0.22 0.02 250); /* Subtle cosmic border */
+  --color-glow-violet: oklch(0.62 0.24 285 / 0.15);
+}
+
+/* Custom styles for nice scrollbars, glow effects, etc. */
+html, body {
+  background-color: #0b0c10; /* Fallback */
+  background-color: var(--color-bg-dark);
+  color: oklch(0.93 0.01 250);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  margin: 0;
+}
+
+/* Clean Google Fonts Import equivalent via system fallbacks first, but we will inject Google Font link in index.html */
+
+/* Glassmorphic card styling */
+.glass-panel {
+  background: rgba(20, 21, 30, 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.glass-panel-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glass-panel-hover:hover {
+  transform: translateY(-3px);
+  background: rgba(24, 25, 38, 0.85);
+  border-color: rgba(170, 59, 255, 0.25);
+  box-shadow: 0 16px 36px -12px rgba(170, 59, 255, 0.2);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-dark);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.35 0.02 250);
+}
+
+/* Keyframes for shimmering pulse loaders */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer-loader {
+  background: linear-gradient(90deg, rgba(255,255,255,0.02) 25%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.02) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+/* Smooth transitions */
+.transition-slow {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hide default scrollbars for comparison layout */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
